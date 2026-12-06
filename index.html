@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Typing Speed Test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <h1>Typing Speed Test</h1>
+  <p class="sub">Pick a mode and a time. The clock starts on your first key.</p>
+
+  <div class="controls">
+    <div class="group" id="modes">
+      <button class="seg" data-mode="words" aria-pressed="true">Words</button>
+      <button class="seg" data-mode="code" aria-pressed="false">Code</button>
+    </div>
+    <div class="group" id="times">
+      <button class="seg" data-time="15" aria-pressed="false">15s</button>
+      <button class="seg" data-time="30" aria-pressed="true">30s</button>
+      <button class="seg" data-time="60" aria-pressed="false">60s</button>
+    </div>
+  </div>
+
+  <section id="test">
+    <div class="stats">
+      <div class="stat"><b id="time">30</b><span>seconds left</span></div>
+      <div class="stat"><b id="wpm">0</b><span>words per minute</span></div>
+      <div class="stat"><b id="acc">100%</b><span>accuracy</span></div>
+    </div>
+    <div class="text" id="text"></div>
+    <input id="input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Type here">
+    <p class="hint">Click the text box and start typing. Press Esc to restart.</p>
+  </section>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <div class="big"><span id="r-wpm">0</span><small>words per minute</small></div>
+    <div class="rows">
+      <div><b id="r-acc">0%</b><span>accuracy</span></div>
+      <div><b id="r-mis">0</b><span>mistakes</span></div>
+      <div><b id="r-best">0</b><span id="r-best-label">best WPM</span></div>
+    </div>
+    <button class="again" id="again">Try again</button>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
